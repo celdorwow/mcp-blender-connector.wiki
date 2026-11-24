@@ -73,7 +73,13 @@ Now things are going to get a little more advanced. I hope I have made the proce
 There are several ways to install `uv`. If you would like to explore the available options, please refer to [Astral's official installation guide](https://docs.astral.sh/uv/getting-started/installation/#standalone-installer). Personally, I decided to install `uv` using Python, which required an intermediate step: installing `pipx`. However, if you already have `uv` installed or decide to use a different installation method, you can skip the `pipx` installation instructions and proceed directly to Step 4.
 
 #### Step 3a: Install pipx
-I would still recommend installing `pipx`. One of the main advantages of using `pipx` is that all tools installed through it are isolated from your regular Python environment.
+**EDIT**
+
+Originally, I'd recommend `pipx`. However, it worth investigating and moving to use `uv tool` instead. Both programs have the same goal to isolate installed tools from regular Python environment.
+
+**Original post**
+
+`pipx` is very convenient program to install tools, whose one main advantages is that every tool is installed in an isolated environment, interfering a regular Python.
 
 For example:
 
