@@ -75,7 +75,7 @@ There are several ways to install `uv`. If you would like to explore the availab
 #### Step 3a: Install pipx
 **EDIT**
 
-Originally, I'd recommend `pipx`. However, it worth investigating and moving to use `uv tool` instead. Both programs have the same goal to isolate installed tools from regular Python environment.
+Originally, I'd recommended `pipx`. However, it's worth investigating and even moving on to use `uv tool`, instead. Both programs have the same goal to isolate installed tools from regular Python environment. However, `pipx` is aging, while `uv tool` is more flexible and likely more advantageous, providing a lot better project-related solutions.
 
 **Original post**
 
