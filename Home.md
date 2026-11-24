@@ -83,7 +83,7 @@ pipx install youtube-dl
 
 will install the tool in its own isolated environment, without interfering with other Python packages or applications already installed on your system. In particular, each tool installed through `pipx` runs in its own separate environment.
 
-When it comes to installing `pipx`, there are two options: **system-wide** and **user-wide**. The system-wide installation requires you to configure the `PATH` environment variable manually, whereas the user-wide installation makes this process much easier. Personally, I would recommend the user-wide approach. However, I have included both methods below.
+When it comes to installing `pipx`, there are two options: **system-wide** and **user-wide**. The system-wide installation requires you to configure the `PATH` environment variable manually, whereas the user-wide installation makes this process much easier. I have included both methods below but personally user-wide approach is much more user-friendly.
 
 #### System-wide installation
 Assuming Python is already installed, run the following command:
@@ -167,19 +167,23 @@ By default, Claude is installed under your `%LOCALAPPDATA%` directory, which usu
 C:\Users\<profile name>\AppData\Local
 ```
 
-Look for a folder named something like `Claude-Data`. Inside this directory, you should find another folder with a name similar to one below, which corresponds to your Claude installation profile
+Look for a folder named `Claude-Data`. Inside this folder, find a Claude profile folder
 
 ```text
 claude_xxxxxxxxxx
 ```
 
-Inside it, you should find another directory named `Claude Extensions` and inside this folder you should find the mcp-related collector folder 
+where `x`'es probably correspond to your ID. Inside it, you should find another directory named `Claude Extensions` and inside this folder you should find the mcp-related collector folder 
 
 ```text
 ant.dir.gh.blender.blender-mcp
 ```
 
-Make sure you copy the full path to this folder and then open **PowerShell**, and change the current directory via `ls` to the connector's directory by copying its full path (replace the placeholders with your actual folder names):
+Hence considering a fake account, a path to the MCP Blender Connector should be about this
+
+    %LOCALAPPDATA%\Claude-Data\claude_xxxxxxxxxxxxx\Claude Extensions\ant.dir.gh.blender.blender-mcp
+
+Make sure you copy the full path to this folder and then open **PowerShell** and change the current directory via `cd`: here's an example (replace the placeholders with your actual folder names)
 
 ```powershell
 cd "C:\Users\<profile name>\AppData\Local\Claude-Data\claude_xxxxxxxxxxxxx\Claude Extensions\ant.dir.gh.blender.blender-mcp"
@@ -206,19 +210,19 @@ d----          24/11/2026    09:03                blmcp
 -a---          23/11/2026    14:37         162146 uv.lock
 ```
 
-Once you are sure you are in the correct directory, run the following command:
+Once you are sure you are in the correct directory, change Python interpreter
 
 ```powershell
 uv python pin 3.14
 ```
 
-followed by
+followed by configuring project folder
 
 ```powershell
 uv sync
 ```
 
-The first command sets Python 3.14 as the project's preferred Python interpreter. It also creates or updates the `.python-version` file. The second command synchronises the project environment with its dependencies. In practice, this means that the existing `.venv` directory will be replaced with the new one that containing the existing Python version set via `uv` and the project's dependency requirements.
+The first command sets Python 3.14 as the project's preferred Python interpreter. It also creates or updates the `.python-version` file. The second command synchronises the project environment with its dependencies. In practice, this means that the existing `.venv` directory will be replaced with the new one that reflects changes to the new Python interpreter and related project's dependencies.
 
 ### Final Notes
 If everything has gone well, you can now launch Claude, and the MCP Blender Connector should automatically start working :)
